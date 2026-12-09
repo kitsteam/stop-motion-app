@@ -62,9 +62,12 @@ FROM ${NGINX_IMAGE} AS production
 # zlib, OpenSSL and BusyBox are upgraded because the base image can contain
 # the releases before their security fixes.
 # The base image runs as the nginx user, and apk needs root.
+# USER takes the numeric UID 101 of nginx: with runAsNonRoot, Kubernetes
+# refuses to start an image whose user is a name, because it cannot check
+# that the name maps to a UID other than 0.
 USER root
 RUN apk upgrade --no-cache zlib libssl3 libcrypto3 busybox busybox-binsh ssl_client
-USER nginx
+USER 101
 
 COPY config/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder --chown=nginx:nginx /home/node/app/dist /usr/share/nginx/html
