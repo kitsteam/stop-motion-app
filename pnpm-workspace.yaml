@@ -1,3 +1,6 @@
+# New `pnpm add` calls write exact versions.
+saveExact: true
+
 # 7-day quarantine on newly published versions; mitigates fast-revoked malicious releases.
 # Mirrored by Dependabot cooldown.default-days: 7 in .github/dependabot.yml.
 minimumReleaseAge: 10080
@@ -6,7 +9,7 @@ minimumReleaseAge: 10080
 # failure instead of a warning, so a new build script gates CI.
 strictDepBuilds: true
 
-# pnpm 10 disables install scripts by default for transitive deps; allowBuilds is the explicit allowlist.
+# pnpm disables install scripts by default for transitive deps; allowBuilds is the explicit allowlist.
 allowBuilds:
   esbuild: true              # bundled by Vite; needs to extract its native binary
   core-js: true              # transitive; postinstall is a funding banner only, but
@@ -17,3 +20,5 @@ overrides:
   # GHSA-4x5r-pxfx-6jf8: arbitrary file read via sourceMappingURL (pulled in by vite-plugin-pwa).
   # Capped below 8 because workbox-build 7.4.1 requires Babel ^7 and throws on 8.x.
   '@babel/core': '>=7.29.6 <8'
+  # GHSA-ghv9-86vm-4v8m / GHSA-m6qr-m48x-3xhh / GHSA-w3gc-668g-rf8f. Parent: eslint.
+  'cross-spawn@>=7.0.0 <7.1.1': '>=7.1.1 <8.0.0'

@@ -10,15 +10,18 @@ npm-debug.log*
 pnpm-debug.log*
 
 ## Dependency directories
-node_modules/
+**/node_modules/
 dist
 .devcontainer
 .git
 .github
-.env
-.env.default
 .gitignore
 .pnpm-store/
+
+# Secrets
+.env*
+.npmrc
+*.pem
 
 # Editor / tooling
 .vscode/
@@ -37,3 +40,7 @@ coverage/
 # node_modules; falls back to the committed NOTICES.txt if the script
 # fails. Keep the rest of scripts/ excluded.
 !scripts/generate-notices.mjs
+
+# Exception: the builder stage strips email addresses from the frontend SBOM
+# with the shared jq filter.
+!.github/scripts/sbom

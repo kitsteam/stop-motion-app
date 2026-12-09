@@ -1,0 +1,11 @@
+{
+  "supplier": { "name": "kitsteam", "url": "https://kits.blog" },
+  "license": "AGPL-3.0-only",
+  "images": [
+    {
+      "name": "stop-motion-app",
+      "image": "ghcr.io/kitsteam/stop-motion-app",
+      "requiredPackages": ["stop-motion-app", "react"]
+    }
+  ]
+}
